@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machine Details Access</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #f2f2f2;
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .container {
+            background-color: #fff;
+            display: inline-block;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Security Key to View Machine Details</h2>
+        <input type="password" id="keyInput" placeholder="Enter Security Key">
+        <br>
+        <button onclick="checkKey()">Submit</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // -------------------------------
+        // UPDATE THIS SECURITY KEY BEFORE HOSTING
+        // This will be generated in Python
+        // -------------------------------
+        const SECURITY_KEY = "YOUR_SECURITY_KEY_HERE";
+        const MACHINE_DATA = "V1|NX50125|2C:XX:XX:XX:46:72";
+
+        function checkKey() {
+            const input = document.getElementById("keyInput").value;
+            const resultDiv = document.getElementById("result");
+
+            if(input === SECURITY_KEY){
+                resultDiv.innerHTML = "✅ Machine Details: <br>" + MACHINE_DATA;
+            } else {
+                const gibberish = Math.random().toString(36).substring(2, 15) + 
+                                  Math.random().toString(36).substring(2, 15);
+                resultDiv.innerHTML = "❌ Unauthorized: <br>" + gibberish;
+            }
+        }
+    </script>
+</body>
+</html>
